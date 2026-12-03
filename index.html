@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangKit UI — SwiftUI components for language-learning apps</title>
+<meta name="description" content="Production-ready SwiftUI components for language-learning apps: flashcards, streak ring, answer options, pronunciation row. $19.">
+<style>
+:root{--bg:#fafafc;--surface:#fff;--text:#16161d;--muted:#5b5b6b;--border:#e4e4ee;--accent:#5b4bf5;--accent2:#ef7360;--code:#f1f1f7;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f15;--surface:#1a1a24;--text:#ececf3;--muted:#a3a3b5;--border:#2c2c3a;--accent:#8a7dff;--code:#20202c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.nav{border-bottom:1px solid var(--border)}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:12px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--text)}
+.nav nav{display:flex;gap:16px;align-items:center;font-size:15px}
+.nav nav a{color:var(--muted);text-decoration:none}
+.nav nav a.btn{color:#fff}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px}
+.btn.small{padding:8px 14px;font-size:14px}
+.hero{padding:56px 0 32px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 12px}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:640px;margin:0 auto 24px}
+.price{font-size:15px;color:var(--muted);margin-top:10px}
+.cover{margin:36px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(40,30,120,.18);border:1px solid var(--border)}
+section{padding:48px 0}
+h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.card img{width:100%;background:#fff}
+.card .body{padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.card p{margin:0;color:var(--muted)}
+ul.checks{padding-left:20px;margin:0}
+pre{background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px}
+.box h3{margin-top:0}
+.buy{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px 20px}
+.buy .amount{font-size:48px;font-weight:800;margin:4px 0 16px}
+footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:720px){.grid,.two{grid-template-columns:1fr}.nav nav a:not(.btn){display:none}.hero{padding-top:36px}section{padding:36px 0}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#">LangKit UI</a>
+  <nav>
+    <a href="#components">Components</a>
+    <a href="#code">Code</a>
+    <a href="#license">License</a>
+    <a href="#contact">Contact</a>
+    <!-- log_test: thay link mua thật -->
+    <a class="btn small" href="#buy">Buy $19</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero wrap">
+  <h1>LangKit UI</h1>
+  <p class="lead">Production-ready SwiftUI components for language-learning apps. Ship the core study screens of a vocabulary, IELTS or Duolingo-style app in an afternoon.</p>
+  <!-- log_test: thay link mua thật -->
+  <a class="btn" href="#buy">Buy now — $19</a>
+  <div class="price">Swift Package · iOS 17+ / macOS 14+ · zero dependencies</div>
+  <img class="cover" src="img/cover-1280x720.png" width="1280" height="720" alt="LangKit UI cover showing a flashcard, a streak ring and an answer option">
+</div>
+
+<section id="components"><div class="wrap">
+  <h2>Four components every language app needs</h2>
+  <div class="grid">
+    <div class="card"><img src="img/01-flashcard-600.png" alt="FlashcardView screenshot" loading="lazy"><div class="body"><h3>FlashcardView</h3><p>3D flip card with spring animation and a VoiceOver hint.</p></div></div>
+    <div class="card"><img src="img/02-answer-option-dark-600.png" alt="AnswerOption screenshot in dark mode" loading="lazy"><div class="body"><h3>AnswerOption</h3><p>Multiple-choice button with correct/wrong states, shake and haptics.</p></div></div>
+    <div class="card"><img src="img/03-streak-ring-600.png" alt="StreakRing screenshot" loading="lazy"><div class="body"><h3>StreakRing</h3><p>Daily-goal progress ring with a streak counter.</p></div></div>
+    <div class="card"><img src="img/04-audio-row-600.png" alt="AudioRow screenshot" loading="lazy"><div class="body"><h3>AudioRow</h3><p>Tap-to-hear pronunciation using the system voice — no audio files needed.</p></div></div>
+  </div>
+</div></section>
+
+<section id="requirements"><div class="wrap two">
+  <div class="box">
+    <h3>Requirements</h3>
+    <ul class="checks">
+      <li>iOS 17+ / macOS 14+</li>
+      <li>Swift 5.9+, Xcode 15+</li>
+      <li>Pure SwiftUI, no third-party dependencies</li>
+      <li>Light &amp; Dark mode, VoiceOver labels included</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>What you get</h3>
+    <ul class="checks">
+      <li>Swift Package (zip) with full source</li>
+      <li>README with install and usage guide</li>
+      <li>Single-developer commercial license</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Drop it in</h2>
+  <p>Xcode → File → Add Package Dependencies → add the package folder, then <code>import LangKitUI</code>.</p>
+<pre><code>@State var flipped = false
+@State var state: AnswerState = .idle
+
+FlashcardView(isFlipped: $flipped) {
+    Text("ubiquitous").font(.largeTitle)
+} back: {
+    Text("present everywhere")
+}
+StreakRing(progress: 0.6, streakDays: 12)
+AnswerOption("present everywhere", state: state) { state = .correct }
+AudioRow("ubiquitous", phonetic: "/juːˈbɪkwɪtəs/")</code></pre>
+</div></section>
+
+<section id="license"><div class="wrap">
+  <h2>License</h2>
+  <p>Single-developer commercial license: use LangKit UI in unlimited apps you ship. You may not resell or redistribute the source code, alone or as part of another component kit or template.</p>
+</div></section>
+
+<section id="buy"><div class="wrap">
+  <div class="buy">
+    <h2>Get LangKit UI</h2>
+    <div class="amount">$19</div>
+    <!-- log_test: thay link mua thật -->
+    <a class="btn" href="#buy">Buy now</a>
+    <p class="price">One-time payment · instant download · 14-day refund</p>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+  <div class="box">
+    <h3>Contact</h3>
+    
+    <p>Questions, bugs or license requests? Email <a href="mailto:tuandv99.work@gmail.com">tuandv99.work@gmail.com</a>. We usually reply within 2 business days.</p>
+  </div>
+  <div class="box" id="refund">
+    <h3>Refund policy</h3>
+    <p>If LangKit UI doesn't work for you, email us within 14 days of purchase for a full refund — no questions asked.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 LangKit Studio</div></footer>
+</body>
+</html>

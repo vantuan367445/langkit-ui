@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vantuan367445.github.io/langkit-ui/sitemap.xml
